@@ -1,0 +1,15 @@
+PASS Overlapping [1,3,5]
+PASS No occurrence []
+PASS Repeated symbol [1,2,3]
+PASS Whole text [1]
+PASS Pattern longer []
+PASS Empty text []
+PASS Case-sensitive [5]
+PASS Punctuation [1,5]
+PASS Single character [2,4,6]
+PASS Whitespace [1,5]
+PASS Unicode [1,3]
+PASS Fallback [2,6]
+PASS Empty pattern rejected
+PASS ABA transition table
+PASS Exhaustive binary comparisons: 15810

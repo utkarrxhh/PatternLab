@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PatternLab — DFA Text Search</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="dfa.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="brand"><span class="logo">P</span><div><b>PatternLab</b><small>THEORY OF COMPUTATION</small></div></div><span class="course">BCS503 · Assignment 2</span></header>
+<main>
+<div class="intro"><div><p class="eyebrow">DETERMINISTIC FINITE AUTOMATA</p><h1>Text search & pattern detection</h1><p>Construct a DFA, scan your text and inspect each state transition.</p></div></div>
+<div class="workspace">
+<section class="panel"><h2>Search input</h2><label for="text">Source text</label><textarea id="text" rows="5" maxlength="10000">ABABABA</textarea><div class="field-label"><label for="pattern">Search pattern</label><span>Exact, case-sensitive</span></div><input id="pattern" maxlength="64" value="ABA"><div class="buttons"><button id="run">Detect pattern</button><button id="reset" class="secondary">Reset</button></div><p id="error" role="alert"></p><div class="examples"><span>Try an example</span><button data-example="overlap">Overlapping</button><button data-example="words">Words</button><button data-example="none">No match</button></div></section>
+<section class="panel"><h2>Detection results</h2><div class="stats"><div><small>Matches</small><strong id="count">—</strong></div><div><small>DFA states</small><strong id="states">—</strong></div><div><small>Characters scanned</small><strong id="scanned">—</strong></div></div><label>Highlighted text</label><div id="highlight" class="highlight"></div><label>Start positions (1-based)</label><div id="positions" class="positions"></div><p class="hint" id="result-note" aria-live="polite"></p></section>
+</div>
+<section class="panel automaton"><div class="section-head"><div><h2>Automaton</h2><p>Forward transitions for matching prefixes. See all fallback transitions in the table.</p></div><span id="accept-label" class="tag"></span></div><div id="diagram" class="diagram"></div><div id="transitions" class="table-wrap"></div></section>
+<section class="panel"><div class="section-head"><div><h2>State-by-state execution</h2><p>Inspect how the DFA consumes the input, one character at a time.</p></div><div class="buttons compact"><button id="prev" class="secondary">Previous</button><button id="next">Next step</button><button id="all" class="secondary">Show all</button></div></div><p id="step-status" class="hint"></p><div class="table-wrap trace"><table><thead><tr><th>Position</th><th>Character</th><th>From</th><th>To</th><th>Result</th></tr></thead><tbody id="trace"></tbody></table></div></section>
+</main><footer>PatternLab · Prefix-based DFA · Offline application</footer>
+</body></html>
